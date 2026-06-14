@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoboTwin2.0 Episode Visualizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">RoboTwin2.0 Task Viewer</p>
+          <h1>Episode Annotation Visualizer</h1>
+          <p class="hero-text">
+            Inspect per-frame images, current subtask, moving instruction, and the goal image at each subtask boundary.
+          </p>
+        </div>
+        <div class="control-grid">
+          <label class="field">
+            <span>Task</span>
+            <select id="taskSelect"></select>
+          </label>
+          <label class="field">
+            <span>Episode</span>
+            <select id="episodeSelect"></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Current Selection</p>
+            <h2 id="titleText">Loading...</h2>
+          </div>
+          <div class="scene-box">
+            <span>Scene</span>
+            <p id="sceneDescription">Loading manifest...</p>
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <input id="frameSlider" type="range" min="0" max="0" value="0" />
+          <div id="frameCounter" class="frame-counter">0 / 0</div>
+        </div>
+      </section>
+
+      <section class="camera-grid" id="cameraGrid"></section>
+
+      <section class="detail-grid">
+        <article class="panel">
+          <p class="panel-kicker">Total Subtasks</p>
+          <div id="subtaskList" class="subtask-list"></div>
+        </article>
+
+        <article class="panel">
+          <p class="panel-kicker">Current Subtask</p>
+          <div id="currentSubtask" class="text-card"></div>
+          <p class="panel-kicker secondary-kicker">Moving Instruction</p>
+          <div id="movingInstruction" class="text-card"></div>
+        </article>
+      </section>
+
+      <section class="panel goal-panel">
+        <div class="goal-header">
+          <div>
+            <p class="panel-kicker">Goal Image</p>
+            <h3 id="goalFrameLabel">Frame 0</h3>
+          </div>
+        </div>
+        <div class="goal-image-wrap">
+          <img id="goalImage" alt="Goal frame" />
+          <div id="goalPlaceholder" class="empty-state">Goal image not available</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
